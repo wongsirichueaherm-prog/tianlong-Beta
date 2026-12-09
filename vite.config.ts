@@ -7,7 +7,6 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: '/tianiong-Beta/',
-    
     plugins: [
       react(),
       tailwindcss(),
