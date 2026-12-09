@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="TIANLONG TECHNOLOGY ร้านค้าออนไลน์อุปกรณ์เทคโนโลยี">
+  <title>天龙科技 | TIANLONG TECHNOLOGY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="seal">龙</span><span><b>天龙科技</b><small>TIANLONG TECHNOLOGY</small></span></a>
+    <button class="icon-btn mobile-menu" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+    <nav id="mainNav"><a href="#home">หน้าแรก</a><a href="#products">สินค้า</a><a href="#features">จุดเด่น</a><a href="#about">เกี่ยวกับเรา</a></nav>
+    <div class="nav-actions">
+      <button class="text-btn" id="loginBtn">เข้าสู่ระบบ</button>
+      <button class="btn btn-small" id="registerBtn">สมัครสมาชิก</button>
+      <button class="cart-button" id="cartBtn" aria-label="ตะกร้าสินค้า">ตะกร้า <span id="cartCount">0</span></button>
+      <button class="member-chip hidden" id="memberBtn"></button><button class="text-btn hidden" id="ordersBtn">คำสั่งซื้อ</button><button class="text-btn hidden" id="noticeBtn">แจ้งเตือน <span id="noticeCount"></span></button><a class="text-btn hidden" id="adminLink" href="/admin.html">จัดการร้าน</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+  <div><span class="eyebrow">✦ TECHNOLOGY FOR EVERYDAY</span><h1>อัปเกรดทุกวัน<br><em>ให้ล้ำไปอีกขั้น</em></h1>
+    <p class="lead">ค้นพบอุปกรณ์เทคโนโลยีที่ตอบโจทย์ทั้งการเรียน การทำงาน และความบันเทิง พร้อมคำแนะนำที่เข้าใจง่ายจาก TIANLONG</p>
+    <div class="actions"><a class="btn" href="#products">เลือกซื้อสินค้า <b>→</b></a><a class="btn btn-outline" href="#features">ทำความรู้จักเรา</a></div>
+    <div class="mini-note"><span class="mini-seal">天龙</span><span><b>เทคโนโลยีที่เลือกได้อย่างมั่นใจ</b><small>คัดสรรสินค้าและบริการเพื่อคุณ</small></span></div>
+  </div>
+  <div class="hero-visual"><div class="hero-glow"></div><div class="hero-device"><div class="device-screen"><b>龙</b><small>POWER YOUR<br><strong>FUTURE</strong></small></div><div class="device-base"></div></div><div class="float-note note-top">✦ <span><b>Smart Choice</b><small>เลือกสิ่งที่ใช่</small></span></div><div class="float-note note-bottom">⌁ <span><b>Tech made simple</b><small>ใช้งานง่ายในทุกวัน</small></span></div></div>
+</div></section>
+
+<section class="trust"><div class="wrap trust-grid"><div>✓ <span><b>คัดสรรสินค้า</b><small>ใส่ใจคุณภาพ</small></span></div><div>◇ <span><b>คำแนะนำเข้าใจง่าย</b><small>เลือกได้ตรงการใช้งาน</small></span></div><div>↗ <span><b>ดูแลหลังการขาย</b><small>พร้อมให้คำปรึกษา</small></span></div></div></section>
+
+<section class="section wrap" id="products"><div class="section-heading"><div><span class="eyebrow">OUR COLLECTION</span><h2>เลือกเทคโนโลยีที่ใช่</h2><p>เลือกดูสินค้า กดที่สินค้าเพื่ออ่านรายละเอียดและเพิ่มลงตะกร้า</p></div><div class="filters" id="filters"><button class="filter active" data-category="ทั้งหมด">ทั้งหมด</button><button class="filter" data-category="คอมพิวเตอร์">คอมพิวเตอร์</button><button class="filter" data-category="อุปกรณ์เสริม">อุปกรณ์เสริม</button><button class="filter" data-category="ดิจิทัล">ดิจิทัล</button></div></div>
+<div class="product-grid" id="productGrid"></div></section>
+
+<section class="features" id="features"><div class="wrap feature-grid"><div><span class="eyebrow">WHY TIANLONG</span><h2>มากกว่าแค่ร้านค้า<br><em>คือผู้ช่วยด้านเทคโนโลยี</em></h2><p>เราเชื่อว่าเทคโนโลยีที่ดีควรทำให้ชีวิตง่ายขึ้น จึงให้ความสำคัญทั้งสินค้า ข้อมูล และการดูแลลูกค้า</p><a class="btn" href="#about">รู้จัก TIANLONG →</a></div>
+<div class="feature-list"><article><b>01</b><span><strong>เลือกสินค้าได้ตรงความต้องการ</strong><small>มีข้อมูลและคำแนะนำเพื่อช่วยให้คุณตัดสินใจได้ง่ายขึ้น</small></span><i>⌕</i></article><article><b>02</b><span><strong>เรียบง่ายและสะดวก</strong><small>เลือกชมหมวดหมู่สินค้าได้อย่างเป็นระเบียบ ไม่ซับซ้อน</small></span><i>◇</i></article><article><b>03</b><span><strong>พร้อมดูแลหลังการขาย</strong><small>มีช่องทางให้สอบถามและขอคำแนะนำเมื่อคุณต้องการ</small></span><i>↗</i></article></div></div></section>
+
+<section class="wrap about" id="about"><div class="about-seal">天<br>龙</div><div><span class="eyebrow">ABOUT TIANLONG</span><h2>天龙科技 · TIANLONG TECHNOLOGY</h2><p>แบรนด์ธุรกิจเทคโนโลยีที่มุ่งนำเสนออุปกรณ์ไอที ซอฟต์แวร์ และบริการให้คำปรึกษา เพื่อสนับสนุนการเรียน การทำงาน และการใช้ชีวิตในยุคดิจิทัล</p></div><a class="btn btn-white" href="mailto:hello@tianlong.example">ติดต่อเรา →</a></section>
+</main>
+
+<footer><div class="wrap footer-top"><a class="brand" href="#home"><span class="seal">龙</span><span><b>天龙科技</b><small>TIANLONG TECHNOLOGY</small></span></a><span>POWER • INNOVATION • FUTURE</span><div><a href="#home">หน้าแรก</a><a href="#products">สินค้า</a><a href="#features">จุดเด่น</a></div></div><div class="wrap copyright">© <span id="year"></span> TIANLONG TECHNOLOGY · เว็บไซต์ตัวอย่างเพื่อพัฒนาระบบร้านค้า</div></footer>
+
+<div class="overlay hidden" id="overlay"></div>
+<aside class="drawer hidden" id="cartDrawer" aria-label="ตะกร้าสินค้า"><div class="drawer-head"><div><span class="eyebrow">YOUR CART</span><h2>ตะกร้าสินค้า</h2></div><button class="icon-btn" data-close>✕</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><div class="total-row"><span>ยอดรวม</span><strong id="cartTotal">฿0</strong></div><button class="btn full" id="checkoutBtn">ดำเนินการสั่งซื้อ</button><p class="muted tiny">ชำระเงินและติดตามคำสั่งซื้อได้ในขั้นตอนถัดไป</p></div></aside>
+
+<div class="modal-wrap hidden" id="productModal"><div class="modal product-modal"><button class="modal-close" data-close>✕</button><div id="productDetail"></div></div></div>
+<div class="modal-wrap hidden" id="authModal"><div class="modal auth-modal"><button class="modal-close" data-close>✕</button><div class="auth-mark">龙</div><span class="eyebrow">TIANLONG MEMBERS</span><h2 id="authTitle">เข้าสู่ระบบ</h2><p class="muted" id="authSubtitle">เข้าสู่ระบบเพื่อจัดการบัญชีสมาชิก</p>
+<form id="authForm"><div class="field hidden" id="nameField"><label for="fullName">ชื่อที่แสดง</label><input id="fullName" name="name" autocomplete="name" minlength="2"></div><div class="field"><label for="email">อีเมล</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="password">รหัสผ่าน</label><input id="password" name="password" type="password" minlength="8" autocomplete="current-password" required><small>อย่างน้อย 8 ตัวอักษร</small></div><p class="form-error" id="authError"></p><button class="btn full" id="authSubmit" type="submit">เข้าสู่ระบบ</button></form>
+<p class="switch-auth" id="authSwitch">ยังไม่มีบัญชี? <button id="switchAuth">สมัครสมาชิก</button></p><p class="tiny muted">ข้อมูลสมาชิกจะถูกจัดเก็บบนเซิร์ฟเวอร์เมื่อเริ่มใช้งานระบบหลังบ้าน</p></div></div>
+
+<div class="modal-wrap hidden" id="memberModal"><div class="modal auth-modal"><button class="modal-close" data-close>✕</button><div class="auth-mark">龙</div><span class="eyebrow">MY ACCOUNT</span><h2>บัญชีสมาชิก</h2><div class="member-profile" id="memberProfile"></div><button class="btn btn-outline full" id="logoutBtn">ออกจากระบบ</button></div></div>
+
+<div class="modal-wrap hidden" id="checkoutModal"><div class="modal auth-modal wide-modal"><button class="modal-close" data-close>✕</button><span class="eyebrow">CHECKOUT</span><h2>ข้อมูลจัดส่งและชำระเงิน</h2>
+<form id="checkoutForm"><div class="field"><label>ชื่อผู้รับ</label><input name="shippingName" required maxlength="100"></div><div class="field"><label>เบอร์โทรศัพท์</label><input name="shippingPhone" required maxlength="30"></div><div class="field"><label>ที่อยู่จัดส่ง</label><textarea name="shippingAddress" required minlength="8" rows="3"></textarea></div><div class="field"><label>วิธีชำระเงิน</label><select name="paymentMethod"><option value="bank_transfer">โอนเงินผ่านธนาคาร / PromptPay (ตรวจสอบโดยร้าน)</option><option value="cod">เก็บเงินปลายทาง</option></select></div><p class="tiny muted">ระบบตัวอย่าง: ยังไม่ได้เชื่อมต่อ Payment Gateway หรือรับชำระเงินจริง หากเลือกโอนเงินให้ติดต่อร้านเพื่อรับข้อมูลการชำระเงิน</p><p class="form-error" id="checkoutError"></p><button class="btn full" id="placeOrderBtn">ยืนยันคำสั่งซื้อ</button></form></div></div>
+<div class="modal-wrap hidden" id="ordersModal"><div class="modal wide-modal"><button class="modal-close" data-close>✕</button><span class="eyebrow">ORDER TRACKING</span><h2>คำสั่งซื้อของฉัน</h2><div id="ordersList"></div></div></div>
+<div class="modal-wrap hidden" id="noticeModal"><div class="modal wide-modal"><button class="modal-close" data-close>✕</button><span class="eyebrow">NOTIFICATIONS</span><h2>การแจ้งเตือน</h2><div id="noticeList"></div></div></div>
+<script src="/commerce.js"></script>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>

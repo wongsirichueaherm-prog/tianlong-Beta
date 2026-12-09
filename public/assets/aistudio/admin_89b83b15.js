@@ -1,0 +1,21 @@
+(()=>{
+const $=s=>document.querySelector(s),money=n=>new Intl.NumberFormat('th-TH',{style:'currency',currency:'THB',maximumFractionDigits:0}).format(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'เกิดข้อผิดพลาด');return d}
+function error(e){$('#adminError').textContent=e.message}
+async function load(){
+ try{
+  const me=await api('/api/me');if(me.user?.role!=='admin'){document.body.innerHTML='<main class="wrap admin-main"><h1>ไม่มีสิทธิ์เข้าถึง</h1><p>เข้าสู่ระบบด้วยบัญชีเจ้าของร้านเพื่อเปิดหน้า Admin</p><a class="btn" href="/">กลับหน้าร้าน</a></main>';return}
+  const [{counts},{products},{orders}]=await Promise.all([api('/api/admin/summary'),api('/api/admin/products'),api('/api/admin/orders')]);
+  $('#stats').innerHTML=[['คำสั่งซื้อทั้งหมด',counts.orders],['รอดำเนินการ',counts.pending],['สินค้าที่เปิดขาย',counts.products],['สินค้าใกล้หมด',counts.lowStock],['ยอดชำระแล้ว',money(counts.revenue)]].map(([a,b])=>`<div class="stat-card"><small>${a}</small><strong>${b}</strong></div>`).join('');
+  $('#productsTable').innerHTML=`<table><thead><tr><th>สินค้า</th><th>ราคา</th><th>สต็อก</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${products.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${esc(p.category)}</small></td><td>${money(p.price)}</td><td>${p.stock}</td><td>${p.active?'เปิดขาย':'ปิดขาย'}</td><td><button data-edit="${p.id}">แก้ไข</button></td></tr>`).join('')}</tbody></table>`;
+  $('#ordersTable').innerHTML=orders.length?`<table><thead><tr><th>เลขที่ / ลูกค้า</th><th>ยอดรวม</th><th>สถานะคำสั่งซื้อ</th><th>สถานะชำระเงิน</th><th>บันทึก</th></tr></thead><tbody>${orders.map(o=>`<tr><td><b>#${o.id}</b><br>${esc(o.customer_name)}<br><small>${esc(o.customer_email)}</small><details><summary>รายการสินค้า</summary>${o.items.map(i=>`<p>${esc(i.product_name)} × ${i.quantity}</p>`).join('')}<p>${esc(o.shipping_name)} · ${esc(o.shipping_phone)}<br>${esc(o.shipping_address)}</p></details></td><td>${money(o.total)}</td><td><select data-status="${o.id}">${['รอชำระเงิน','รอยืนยันคำสั่งซื้อ','กำลังเตรียมสินค้า','กำลังจัดส่ง','จัดส่งสำเร็จ','ยกเลิกแล้ว'].map(x=>`<option ${o.status===x?'selected':''}>${x}</option>`).join('')}</select></td><td><select data-payment="${o.id}">${['รอชำระเงิน','รอตรวจสอบ','ชำระเงินแล้ว','ชำระเงินปลายทาง','คืนเงินแล้ว'].map(x=>`<option ${o.payment_status===x?'selected':''}>${x}</option>`).join('')}</select></td><td><button data-save-order="${o.id}">บันทึก</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">ยังไม่มีคำสั่งซื้อ</p>';
+ }catch(e){error(e);if(e.message.includes('เข้าสู่ระบบ'))$('#adminError').innerHTML='กรุณา <a href="/">กลับไปเข้าสู่ระบบ</a> ด้วยบัญชีเจ้าของร้าน'}
+}
+$('#newProduct').addEventListener('click',()=>{const f=$('#productForm');f.reset();f.elements.id.value='';f.classList.remove('hidden')});
+$('#cancelProduct').addEventListener('click',()=>$('#productForm').classList.add('hidden'));
+$('#productForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,d=Object.fromEntries(new FormData(f));const id=d.id;delete d.id;d.price=Number(d.price);d.stock=Number(d.stock);try{await api(id?`/api/admin/products/${id}`:'/api/admin/products',{method:id?'PUT':'POST',body:JSON.stringify(d)});f.classList.add('hidden');await load()}catch(e){error(e)}});
+$('#productsTable').addEventListener('click',async e=>{const b=e.target.closest('[data-edit]');if(!b)return;try{const {products}=await api('/api/admin/products');const p=products.find(x=>x.id===Number(b.dataset.edit));const f=$('#productForm');['id','name','category','price','stock','description'].forEach(k=>f.elements[k].value=p[k]);f.classList.remove('hidden');window.scrollTo({top:f.offsetTop-100,behavior:'smooth'})}catch(e){error(e)}});
+$('#ordersTable').addEventListener('click',async e=>{const b=e.target.closest('[data-save-order]');if(!b)return;const id=b.dataset.saveOrder;try{await api(`/api/admin/orders/${id}`,{method:'PATCH',body:JSON.stringify({status:$(`[data-status="${id}"]`).value,paymentStatus:$(`[data-payment="${id}"]`).value})});await load()}catch(e){error(e)}});
+load();
+})();

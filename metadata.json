@@ -1,0 +1,6 @@
+{
+  "name": "天龙科技 | TIANLONG TECHNOLOGY",
+  "description": "ร้านค้าออนไลน์อุปกรณ์เทคโนโลยีและบริการไอที สไตล์จีนโบราณร่วมสมัย ใช้งานง่ายจาก TIANLONG TECHNOLOGY",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
